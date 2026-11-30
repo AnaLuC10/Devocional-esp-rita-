@@ -65,7 +65,7 @@ for d in B.days:
 
 # ---------- leituras curtas (pedido de 26/11/2026: até ~6 perguntas por dia) ----------
 import datetime as dt, math
-QMAX, WMAX, SPLIT_FROM = 6, 1300, 17
+QMAX, WMAX, SPLIT_FROM = 5, 1300, 11
 def iwords(it):
     return len(' '.join([it.get('text') or ''] + list(it.get('ans') or []) + list(it.get('com') or [])).split())
 def units_of(d):
@@ -131,7 +131,7 @@ def next_wd(x):
     x += dt.timedelta(days=1)
     while x.weekday() > 4 or x in hol: x += dt.timedelta(days=1)
     return x
-START = dt.date(2026, 11, 26)
+START = dt.date(2026, 12, 1)
 leit = []; cur = None
 for d, o in zip(B.days, out):
     parts = split_tema(d)
@@ -141,7 +141,7 @@ for d, o in zip(B.days, out):
         else:
             cur = START if cur is None else next_wd(cur); date = cur.isoformat()
         multi = len(d['segs']) > 1
-        ql = qlabel(d, us) or ('Conclusão' if not d['q'] else o['q'])
+        ql = qlabel(d, us) or ('Conclusão' if not d['q'] else 'Resumo teórico')
         w = sum(u['w'] for u in us)
         leit.append(dict(i=len(leit) + 1, t=d['n'], k=k, m=len(parts), date=date, q=ql,
                          mins=max(1, round(w / 200)), body=o['body'] if len(parts) == 1 else part_body(d, us, multi)))
