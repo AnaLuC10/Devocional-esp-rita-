@@ -141,7 +141,7 @@ for d, o in zip(B.days, out):
         else:
             cur = START if cur is None else next_wd(cur); date = cur.isoformat()
         multi = len(d['segs']) > 1
-        ql = qlabel(d, us) or ('Conclusão' if not d['q'] else 'Resumo teórico')
+        ql = qlabel(d, us) or ('Conclusão' if not d['q'] else ('Resumo teórico' if d['n'] == 35 else o['q']))
         w = sum(u['w'] for u in us)
         leit.append(dict(i=len(leit) + 1, t=d['n'], k=k, m=len(parts), date=date, q=ql,
                          mins=max(1, round(w / 200)), body=o['body'] if len(parts) == 1 else part_body(d, us, multi)))
